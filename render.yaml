@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: portfolio-agente-java
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true
+    dockerContext: backend-java
+    dockerfilePath: backend-java/Dockerfile
+    envVars:
+      # Reaproveita a chave Gemini já configurada no backend do tiago-ai,
+      # sem precisar colar o segredo no repositório ou no dashboard.
+      - key: GEMINI_API_KEY
+        fromService:
+          type: web
+          name: tiago-ai-api
+          envVarKey: GEMINI_API_KEY
+      - key: GITHUB_USER
+        value: Tyago-santos
+      - key: ALLOWED_ORIGINS
+        value: https://portfolio-tiago-kjf4.onrender.com,http://localhost:8000,http://127.0.0.1:8000
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_MAX_OUTPUT_TOKENS
+        value: "900"
+      - key: RATE_LIMIT_MAX
+        value: "12"
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "60000"
