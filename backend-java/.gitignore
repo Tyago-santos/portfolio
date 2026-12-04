@@ -1,0 +1,17 @@
+# Build
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Ambiente (nunca versionar a chave real)
+.env
+.env.*
+!.env.example
+
+# IDE / SO
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Logs
+*.log

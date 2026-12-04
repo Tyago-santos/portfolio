@@ -1,0 +1,444 @@
+/* ============================================================================
+   AGENTE DE IA — widget de chat do portfólio
+   Reaproveita os tokens de css/style.css. Sem CDN, sem dependências.
+   ========================================================================== */
+
+.agente {
+  position: fixed;
+  right: clamp(0.9rem, 2.4vw, 2.5rem);
+  bottom: clamp(0.9rem, 2.4vw, 2.5rem);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7rem;
+  font-family: var(--font-body);
+  color: var(--ink-100);
+}
+
+/* ── Botão flutuante ───────────────────────────────────────────────────── */
+.agente__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--ink-100);
+  border-radius: 999px;
+  background: var(--ink-100);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 12px 34px rgba(10, 10, 12, 0.24);
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out),
+    background 0.2s linear;
+}
+
+.agente__toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(10, 10, 12, 0.3);
+}
+
+.agente__toggle-icone {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink-100);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+/* ── Painel ────────────────────────────────────────────────────────────── */
+.agente__painel {
+  display: flex;
+  flex-direction: column;
+  width: min(26rem, calc(100vw - 1.8rem));
+  height: min(36rem, calc(100svh - 8rem));
+  overflow: hidden;
+  border: 1px solid var(--ink-100);
+  border-radius: 1rem;
+  background: var(--bg);
+  box-shadow: 0 28px 80px rgba(10, 10, 12, 0.3);
+  animation: agente-entrada 0.32s var(--ease-out) both;
+}
+
+@keyframes agente-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.agente__topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem;
+  background: var(--ink-100);
+  color: var(--paper);
+}
+
+.agente__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-700);
+}
+
+.agente__titulo {
+  margin-top: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.agente__acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.agente__acao {
+  min-height: 2rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--edge-dark);
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.18s linear,
+    border-color 0.18s linear;
+}
+
+.agente__acao:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--edge-dark-strong);
+}
+
+.agente__acao--fechar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline: 0.6rem;
+}
+
+.agente__acao--fechar span {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+/* ── Mensagens ─────────────────────────────────────────────────────────── */
+.agente__mensagens {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.7rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.9rem;
+  background: var(--surface-3);
+  scrollbar-color: var(--ink-700) transparent;
+  scrollbar-width: thin;
+}
+
+.agente__mensagens::-webkit-scrollbar {
+  width: 6px;
+}
+
+.agente__mensagens::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--ink-700);
+}
+
+.agente__intro {
+  padding: 0.8rem 0.85rem;
+  border: 1px dashed var(--edge-strong);
+  border-radius: 0.8rem;
+  background: var(--bg);
+  color: var(--ink-300);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.agente__intro p + p {
+  margin-top: 0.35rem;
+}
+
+.agente__intro strong {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--ink-100);
+}
+
+.agente__msg {
+  display: flex;
+}
+
+.agente__msg--user {
+  justify-content: flex-end;
+}
+
+.agente__bubble {
+  max-width: 88%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.85rem;
+  background: var(--surface-1);
+  color: var(--ink-100);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.agente__msg--user .agente__bubble {
+  border-color: var(--ink-100);
+  border-bottom-right-radius: 0.2rem;
+  background: var(--ink-100);
+  color: var(--paper);
+}
+
+.agente__msg--model .agente__bubble {
+  border-bottom-left-radius: 0.2rem;
+}
+
+.agente__msg.is-pending .agente__bubble:empty::after {
+  content: "Digitando…";
+  color: var(--ink-500);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.agente__msg.is-error .agente__bubble {
+  border-color: #b42318;
+  background: #fff4f2;
+  color: #7a1a12;
+}
+
+.agente__paragrafo + .agente__paragrafo {
+  margin-top: 0.55rem;
+}
+
+.agente__subtitulo {
+  margin: 0.6rem 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.agente__lista {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.3rem 0 0.5rem 1.05rem;
+  padding: 0;
+}
+
+.agente__bubble a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+.agente__bubble code {
+  padding: 0.08em 0.32em;
+  border-radius: 0.25em;
+  background: rgba(10, 10, 12, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+}
+
+.agente__msg--user .agente__bubble code {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.agente__nota {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--ink-500);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.02em;
+}
+
+/* ── Sugestões ─────────────────────────────────────────────────────────── */
+.agente__sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.55rem 0.9rem 0;
+}
+
+.agente__sugestao {
+  padding: 0.32rem 0.6rem;
+  border: 1px solid var(--edge-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-300);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.18s linear,
+    color 0.18s linear,
+    border-color 0.18s linear;
+}
+
+.agente__sugestao:hover,
+.agente__sugestao:focus-visible {
+  border-color: var(--ink-100);
+  background: var(--ink-100);
+  color: var(--paper);
+}
+
+/* ── Composer ──────────────────────────────────────────────────────────── */
+.agente__form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.45rem;
+  padding: 0.6rem 0.9rem 0.35rem;
+  border-top: 1px solid var(--edge);
+  background: var(--bg);
+}
+
+.agente__campo {
+  flex: 1;
+  max-height: 10rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--edge-strong);
+  border-radius: 0.65rem;
+  background: var(--surface-1);
+  color: var(--ink-100);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.4;
+  resize: none;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.agente__campo::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.agente__campo::placeholder {
+  color: var(--ink-500);
+}
+
+.agente__campo:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.agente__enviar {
+  min-height: 2.4rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--ink-100);
+  border-radius: 0.65rem;
+  background: var(--ink-100);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    opacity 0.18s linear,
+    transform 0.18s var(--ease-out);
+}
+
+.agente__enviar:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.agente__enviar:disabled,
+.agente__campo:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.agente__rodape {
+  padding: 0 0.9rem 0.65rem;
+  background: var(--bg);
+  color: var(--ink-500);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Utilitário ────────────────────────────────────────────────────────── */
+.agente__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Telas pequenas ────────────────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .agente {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    align-items: stretch;
+  }
+
+  .agente__toggle {
+    align-self: flex-end;
+  }
+
+  .agente__painel {
+    width: 100%;
+    height: min(78svh, 34rem);
+  }
+
+  .agente__bubble {
+    max-width: 92%;
+  }
+}
+
+/* ── Movimento reduzido ────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .agente__painel {
+    animation: none;
+  }
+
+  .agente__toggle,
+  .agente__acao,
+  .agente__sugestao,
+  .agente__enviar {
+    transition: none;
+  }
+}

@@ -41,6 +41,24 @@ Permanece por pelo menos quatro segundos, desaparece após o carregamento da pá
 um limite de segurança de oito segundos; sem JavaScript, o conteúdo continua disponível
 normalmente.
 
+## Agente de IA
+
+O site tem um chat flutuante que responde perguntas sobre o Tiago: perfil, projetos,
+stack, experiência e repositórios do GitHub. O backend fica em `backend-java/`
+(**Java 17 + Spring Boot + Gemini**) e não é servido pelo host estático.
+
+- Base curada em Markdown (`backend-java/src/main/resources/knowledge/`).
+- **GitHub ao vivo**: lista os repositórios públicos do perfil e baixa o README dos
+  repositórios citados na pergunta (com cache para respeitar o limite da API).
+- Respostas de tamanho médio (~80–160 palavras), streaming via SSE, sugestões de
+  perguntas e histórico da conversa.
+- Chave da Gemini e token do GitHub ficam somente no servidor, com rotação de chaves,
+  rate limit por IP, CORS restrito e validação de entrada.
+
+O widget usa `http://localhost:8080` em `localhost` e a URL definida em
+`<meta name="agente-api-url">` em produção. Instruções de execução, variáveis de
+ambiente e deploy: [`backend-java/README.md`](backend-java/README.md).
+
 ## Rodando localmente
 
 ```bash
@@ -66,10 +84,22 @@ que existem, hierarquia de headings, alt e dimensões de toda imagem, âncoras i
 válidas, fatos reais (projetos, links, formação, localização), ausência de métricas
 fabricadas e a garantia de que o conteúdo continua visível sem JavaScript.
 
+O backend Java tem suíte própria (controllers, validação, rate limit, SSE, Gemini,
+GitHub e cache), sem chamar APIs reais:
+
+```bash
+cd backend-java && ./mvnw test
+```
+
 ## Deploy
 
-Publicado na Render apontando para a raiz do repositório — não há etapa de build.
-O domínio canônico está em `<link rel="canonical">` no `<head>`.
+O site é publicado na Render apontando para a raiz do repositório — não há etapa de
+build. O domínio canônico está em `<link rel="canonical">` no `<head>`.
+
+O backend do agente é um serviço separado, publicado a partir de `backend-java/`
+(Docker ou runtime Java na Render). Depois do deploy, ajuste a URL em
+`<meta name="agente-api-url">` e libere a origem do site em `ALLOWED_ORIGINS`.
+Passo a passo em [`backend-java/README.md`](backend-java/README.md).
 
 ## Contato
 

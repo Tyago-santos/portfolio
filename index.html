@@ -13,6 +13,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#f9f9f7" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="agente-api-url" content="https://portfolio-agente-java.onrender.com" />
     <link rel="canonical" href="https://portfolio-tiago-kjf4.onrender.com/" />
 
     <!-- Open Graph / Social -->
@@ -99,6 +100,7 @@
     </script>
 
     <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/agente.css" />
 
     <script type="application/ld+json">
       {
@@ -127,6 +129,8 @@
           "React Native",
           "Prisma",
           "PostgreSQL",
+          "Java",
+          "Spring Boot",
           "Inteligência Artificial"
         ],
         "sameAs": [
@@ -1312,6 +1316,85 @@
       </footer>
     </main>
 
+    <!-- Agente de IA do portfólio: widget + backend Java/Gemini -->
+    <aside class="agente" data-agente hidden aria-label="Assistente de IA sobre Tiago Santos">
+      <section
+        class="agente__painel"
+        id="agente-painel"
+        data-agente-painel
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="agente-titulo"
+        hidden
+      >
+        <header class="agente__topo">
+          <div class="agente__identidade">
+            <p class="agente__kicker">ASSISTENTE PESSOAL · JAVA + GEMINI</p>
+            <h2 class="agente__titulo" id="agente-titulo">Tiago AI</h2>
+          </div>
+          <div class="agente__acoes">
+            <button class="agente__acao" type="button" data-agente-limpar aria-label="Limpar conversa">
+              Limpar
+            </button>
+            <button
+              class="agente__acao agente__acao--fechar"
+              type="button"
+              data-agente-fechar
+              aria-label="Fechar assistente"
+            >
+              Fechar <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+        </header>
+
+        <div
+          class="agente__mensagens"
+          data-agente-mensagens
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions text"
+        >
+          <div class="agente__intro" data-agente-intro>
+            <p><strong>Pergunte o que quiser sobre o Tiago.</strong></p>
+            <p>
+              Projetos, stack, experiência, formação e GitHub — respostas geradas por IA a
+              partir do portfólio dele.
+            </p>
+          </div>
+        </div>
+
+        <div class="agente__sugestoes" data-agente-sugestoes aria-label="Sugestões de perguntas"></div>
+
+        <form class="agente__form" data-agente-form>
+          <label class="agente__sr" for="agente-campo">Sua pergunta sobre Tiago Santos</label>
+          <textarea
+            class="agente__campo"
+            id="agente-campo"
+            data-agente-campo
+            rows="1"
+            maxlength="2000"
+            placeholder="Pergunte algo sobre o Tiago"
+            required
+          ></textarea>
+          <button class="agente__enviar" type="submit" data-agente-enviar>Enviar</button>
+        </form>
+
+        <p class="agente__rodape">Respostas geradas por IA · backend Java + Gemini</p>
+      </section>
+
+      <button
+        class="agente__toggle"
+        type="button"
+        data-agente-toggle
+        aria-expanded="false"
+        aria-controls="agente-painel"
+      >
+        <span class="agente__toggle-icone" aria-hidden="true">✦</span>
+        <span data-agente-toggle-label>Pergunte à IA</span>
+      </button>
+    </aside>
+
+    <script src="./js/agente.js" defer></script>
     <script src="./js/script.js" defer></script>
   </body>
 </html>

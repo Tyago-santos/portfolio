@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: portfolio-agente
+  config:
+    # Permite rodar localmente só com um .env (mesmo formato KEY=VALOR).
+    import: optional:file:.env[.properties]
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-exception: false
+  compression:
+    enabled: true
+    mime-types: application/json,text/event-stream,text/html,text/plain
+
+agente:
+  gemini-api-keys: ${GEMINI_API_KEY:}
+  gemini-fallback-keys: ${GEMINI_API_KEY_FALLBACKS:}
+  gemini-model: ${GEMINI_MODEL:gemini-2.5-flash}
+  gemini-api-base-url: ${GEMINI_API_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
+  gemini-temperature: ${GEMINI_TEMPERATURE:0.5}
+  gemini-max-output-tokens: ${GEMINI_MAX_OUTPUT_TOKENS:900}
+  gemini-timeout-seconds: ${GEMINI_TIMEOUT_SECONDS:60}
+  github-user: ${GITHUB_USER:Tyago-santos}
+  github-token: ${GITHUB_TOKEN:}
+  github-api-base-url: ${GITHUB_API_BASE_URL:https://api.github.com}
+  github-timeout-seconds: ${GITHUB_TIMEOUT_SECONDS:10}
+  github-cache-ttl-seconds: ${GITHUB_CACHE_TTL_SECONDS:600}
+  github-readme-cache-ttl-seconds: ${GITHUB_README_CACHE_TTL_SECONDS:86400}
+  github-max-readme-chars: ${GITHUB_MAX_README_CHARS:4000}
+  github-max-mentions: ${GITHUB_MAX_MENTIONS:2}
+  allowed-origins: ${ALLOWED_ORIGINS:https://portfolio-tiago-kjf4.onrender.com,http://localhost:8000,http://127.0.0.1:8000,http://localhost:5500,http://127.0.0.1:5500,http://localhost:5173}
+  rate-limit-max-requests: ${RATE_LIMIT_MAX:12}
+  rate-limit-window-ms: ${RATE_LIMIT_WINDOW_MS:60000}
+
+logging:
+  level:
+    root: INFO
+    com.tiagosantos.agente: INFO
