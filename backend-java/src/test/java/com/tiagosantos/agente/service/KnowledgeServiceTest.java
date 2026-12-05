@@ -18,7 +18,7 @@ class KnowledgeServiceTest {
                 .contains("Tiago Santos")
                 .contains("Gnosis IA")
                 .contains("Vittal Web")
-                .contains("Java 17, Spring Boot")
+                .contains("Java, Spring Boot")
                 .contains("Agente do portfólio");
     }
 }

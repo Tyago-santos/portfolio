@@ -20,7 +20,7 @@ Quando perguntarem pelos projetos principais, em destaque ou mais importantes, l
 - **Demo:** https://polearn.onrender.com
 - **O que é:** plataforma de aprendizado de idiomas com questões geradas por Inteligência Artificial — inglês, mandarim, francês, alemão e outros.
 - **Funcionalidades:** atividades práticas de leitura e escrita, questões geradas por IA, progresso do aluno, interface com componentes arrastáveis (drag and drop) e evolução contínua no dia a dia.
-- **Stack:** React 19, TypeScript, Vite, TanStack Router, Tailwind CSS 4, Firebase, Zustand, Google Gemini API, React Hook Form, ESLint.
+- **Stack:** React, TypeScript, Vite, TanStack Router, Tailwind CSS, Firebase, Zustand, Google Gemini API, React Hook Form, ESLint.
 
 ## 3. Nexus CRM
 - **Destaque:** sim
@@ -28,7 +28,7 @@ Quando perguntarem pelos projetos principais, em destaque ou mais importantes, l
 - **O que é:** CRM multi-tenant com WhatsApp e agentes de IA para clientes, leads e vendas.
 - **Funcionalidades:** autenticação JWT com RBAC (owner, admin, manager, seller, support); clientes, leads e pipeline com 7 estágios; WhatsApp em 3 colunas (manual, copiloto e automático) com Meta Cloud API; assistente de IA para chat, resumo de conversa, qualificação de lead e sugestão de resposta; automações e follow-up via cron HTTP; relatórios e dashboard com funil; multi-tenant com RLS no Supabase e modo demonstração.
 - **Arquitetura:** monorepo pnpm com `apps/api` (Fastify) e `apps/web` (SPA React), packages compartilhados (`schemas` Zod, `shared`, `types`) e migrations do Supabase em `supabase/`.
-- **Stack:** TypeScript, Fastify, React 19, Vite, Tailwind CSS 4, TanStack Query, Supabase (PostgreSQL + RLS), Google Gemini, Baileys / Meta WhatsApp Cloud API, Zod, Vitest.
+- **Stack:** TypeScript, Fastify, React, Vite, Tailwind CSS, TanStack Query, Supabase (PostgreSQL + RLS), Google Gemini, Baileys / Meta WhatsApp Cloud API, Zod, Vitest.
 
 ## 4. Libras IA
 - **Destaque:** sim
@@ -46,7 +46,7 @@ Quando perguntarem pelos projetos principais, em destaque ou mais importantes, l
 - **O que é:** dashboard de dominó com mesa jogável, estatísticas, ranking e duplas em tempo real.
 - **Funcionalidades:** dashboard com indicadores de desempenho; partida de dominó com motor do jogo próprio (baralho e regras testados); ranking e evolução do jogador; duplas sincronizadas em tempo real; estatísticas com gráficos (média de pontos, frequência semanal, duração das partidas); histórico, perfil e configurações; autenticação e dados no Firebase.
 - **Arquitetura:** React com arquitetura feature-based — features `dashboard`, `match`, `doubles`, `ranking`, `statistics`, `history`, `profile` e `settings`.
-- **Stack:** React 19, TypeScript, Vite, Firebase (Auth + Realtime Database), Tailwind CSS 4, TanStack Query, React Router, React Hook Form + Zod, Recharts, Framer Motion, Vitest.
+- **Stack:** React, TypeScript, Vite, Firebase (Auth + Realtime Database), Tailwind CSS, TanStack Query, React Router, React Hook Form + Zod, Recharts, Framer Motion, Vitest.
 
 ## 6. Connect Dev
 - **Repositório:** https://github.com/Tyago-santos/connect-dev
@@ -62,21 +62,21 @@ Quando perguntarem pelos projetos principais, em destaque ou mais importantes, l
 - **O que é:** web app de relacionamento para fazer novas amizades e conhecer pessoas dentro de uma comunidade com valores cristãos.
 - **Funcionalidades:** criação e gerenciamento de perfil; explorar e conhecer novas pessoas; interface moderna e responsiva; upload e compressão de imagens de perfil; chat em tempo real (Socket.IO); navegação fluida e otimizada.
 - **Arquitetura:** monorepo com backend (API REST) e frontend (SPA) separados, cada um com seu próprio package.json; infra com Docker Compose e pnpm.
-- **Stack:** Front: React, TypeScript, Vite, TanStack Router/Query, Tailwind CSS 4, React Hook Form, Zustand, Swiper. Back: Node.js + Express, Prisma ORM + PostgreSQL, Socket.IO, JWT + bcrypt, Zod, Multer.
+- **Stack:** Front: React, TypeScript, Vite, TanStack Router/Query, Tailwind CSS, React Hook Form, Zustand, Swiper. Back: Node.js + Express, Prisma ORM + PostgreSQL, Socket.IO, JWT + bcrypt, Zod, Multer.
 
 ## 8. Pergunta da Igreja SUD (projeto-quiz-sud)
 - **Repositório:** https://github.com/Tyago-santos/projeto-quiz-sud
 - **Demo:** https://projeto-quiz-sud.vercel.app
 - **O que é:** plataforma interativa de quizzes com IA (Google Gemini) para aprender sobre as escrituras sagradas. A IA gera perguntas dinâmicas e o usuário testa seu conhecimento por categoria, com pontuação e ranking.
 - **Funcionalidades:** autenticação com Firebase; categorias de estudo (Livro de Mórmon, Doutrina e Convênios, Pérola de Grande Valor, Velho e Novo Testamento); geração automática de perguntas com 4 alternativas; feedback imediato; estatísticas e rankings por tema.
-- **Stack:** Next.js 14 (App Router), React 18, Tailwind CSS, Context API, Redux, Firebase Auth, Firestore, Google Gemini API, Zod.
+- **Stack:** Next.js (App Router), React, Tailwind CSS, Context API, Redux, Firebase Auth, Firestore, Google Gemini API, Zod.
 
 ## 9. Report City
 - **Repositório:** https://github.com/Tyago-santos/report_city
 - **Backend:** https://github.com/Tyago-santos/report_city-backend
 - **O que é:** plataforma colaborativa para reportar e acompanhar problemas urbanos (buracos, iluminação quebrada, lixo, alagamentos, semáforos com defeito). Foi a atividade extensionista da faculdade.
 - **Funcionalidades:** criar reportes com foto, localização e descrição; feed de reportes da cidade; curtir, descurtir e comentar; seguir a resolução de um reporte; autenticação com validação de formulários.
-- **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui, Radix UI, Lucide, React Hook Form, Zod; testes com Vitest e Testing Library; Docker e GitHub Actions (CI/CD).
+- **Stack:** Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui, Radix UI, Lucide, React Hook Form, Zod; testes com Vitest e Testing Library; Docker e GitHub Actions (CI/CD).
 
 ## 10. Dev Canil
 - **Repositório:** https://github.com/Tyago-santos/dev-canil
@@ -101,11 +101,11 @@ Quando perguntarem pelos projetos principais, em destaque ou mais importantes, l
 ## 13. Tiago AI (este chat)
 - **Repositório:** https://github.com/Tyago-santos/tiago-ai
 - **Chat:** https://tyago-santos.github.io/tiago-ai/
-- **O que é:** assistente virtual que responde sobre o perfil, projetos e experiência de Tiago Santos. Frontend em React + TypeScript + Tailwind publicado no GitHub Pages; backend em Node.js + Express com Gemini API hospedado na Render; base de conhecimento em arquivos Markdown.
+- **O que é:** assistente virtual que responde sobre o perfil, projetos e experiência de Tiago Santos. Frontend em React + TypeScript + Tailwind publicado no GitHub Pages; backend em Node.js + Express com Gemini API; base de conhecimento em arquivos Markdown.
 
 ## 14. Agente do portfólio (backend em Java)
 - **Destaque:** não
 - **O que é:** assistente de IA integrado diretamente ao portfólio de Tiago Santos. O visitante abre um chat no canto da página e pergunta sobre o perfil, os projetos, a stack e a experiência dele.
 - **Funcionalidades:** respostas em streaming (o texto aparece conforme a IA gera), base de conhecimento em Markdown, sugestões de perguntas, histórico curto da conversa, limite de requisições por IP e CORS restrito. A chave da API fica somente no servidor.
-- **Stack:** Java 17, Spring Boot, Maven, Google Gemini API; widget em HTML, CSS e JavaScript vanilla no portfólio.
+- **Stack:** Java, Spring Boot, Maven, Google Gemini API; widget em HTML, CSS e JavaScript vanilla no portfólio.
 
